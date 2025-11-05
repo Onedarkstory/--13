@@ -1,0 +1,201 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+
+        double rubBalance = 1000;
+        double usdBalance = 50;
+        double eurBalance = 30;
+
+
+        const double RubToUsdRate = 0.011;
+        const double RubToEurRate = 0.010;
+        const double UsdToRubRate = 91.5;
+        const double UsdToEurRate = 0.92;
+        const double EurToRubRate = 100.0;
+        const double EurToUsdRate = 1.09;
+
+
+        const string CommandRubToUsd = "1";
+        const string CommandRubToEur = "2";
+        const string CommandUsdToRub = "3";
+        const string CommandUsdToEur = "4";
+        const string CommandEurToRub = "5";
+        const string CommandEurToUsd = "6";
+        const string CommandShowBalance = "balance";
+        const string CommandExit = "exit";
+
+        bool isRunning = true;
+
+        while (isRunning)
+        {
+            Console.WriteLine("\nКонвертер валют");
+            Console.WriteLine($"Баланс: Рубли: {rubBalance} | Доллары: {usdBalance} | Евро: {eurBalance}");
+            Console.WriteLine("Команды конвертации:");
+            Console.WriteLine($"{CommandRubToUsd} - RUB -> USD");
+            Console.WriteLine($"{CommandRubToEur} - RUB -> EUR");
+            Console.WriteLine($"{CommandUsdToRub} - USD -> RUB");
+            Console.WriteLine($"{CommandUsdToEur} - USD -> EUR");
+            Console.WriteLine($"{CommandEurToRub} - EUR -> RUB");
+            Console.WriteLine($"{CommandEurToUsd} - EUR -> USD");
+            Console.WriteLine($"{CommandShowBalance} - Показать баланс");
+            Console.WriteLine($"{CommandExit} - Выход");
+            Console.Write("Введите команду: ");
+
+            string command = Console.ReadLine();
+
+            switch (command)
+            {
+                case CommandRubToUsd:
+                    Console.Write("Введите сумму в рублях для конвертации в доллары: ");
+                    if (double.TryParse(Console.ReadLine(), out double rubToUsdAmount) && rubToUsdAmount > 0)
+                    {
+                        if (rubToUsdAmount <= rubBalance)
+                        {
+                            double convertedAmount = rubToUsdAmount * RubToUsdRate;
+                            rubBalance -= rubToUsdAmount;
+                            usdBalance += convertedAmount;
+                            Console.WriteLine($"Конвертация успешна! Получено: {convertedAmount} долларов");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Недостаточно рублей на балансе!");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Некорректная сумма!");
+                    }
+                    break;
+
+                case CommandRubToEur:
+                    Console.Write("Введите сумму в рублях для конвертации в евро: ");
+                    if (double.TryParse(Console.ReadLine(), out double rubToEurAmount) && rubToEurAmount > 0)
+                    {
+                        if (rubToEurAmount <= rubBalance)
+                        {
+                            double convertedAmount = rubToEurAmount * RubToEurRate;
+                            rubBalance -= rubToEurAmount;
+                            eurBalance += convertedAmount;
+                            Console.WriteLine($"Конвертация успешна! Получено: {convertedAmount} евро");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Недостаточно RUB на балансе!");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Некорректная сумма!");
+                    }
+                    break;
+
+                case CommandUsdToRub:
+                    Console.Write("Введите сумму в долларах для конвертации в рублях: ");
+                    if (double.TryParse(Console.ReadLine(), out double usdToRubAmount) && usdToRubAmount > 0)
+                    {
+                        if (usdToRubAmount <= usdBalance)
+                        {
+                            double convertedAmount = usdToRubAmount * UsdToRubRate;
+                            usdBalance -= usdToRubAmount;
+                            rubBalance += convertedAmount;
+                            Console.WriteLine($"Конвертация успешна! Получено: {convertedAmount} рублях");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Недостаточно долларов на балансе!");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Некорректная сумма!");
+                    }
+                    break;
+
+                case CommandUsdToEur:
+                    Console.Write("Введите сумму в долларах для конвертации в евро: ");
+                    if (double.TryParse(Console.ReadLine(), out double usdToEurAmount) && usdToEurAmount > 0)
+                    {
+                        if (usdToEurAmount <= usdBalance)
+                        {
+                            double convertedAmount = usdToEurAmount * UsdToEurRate;
+                            usdBalance -= usdToEurAmount;
+                            eurBalance += convertedAmount;
+                            Console.WriteLine($"Конвертация успешна! Получено: {convertedAmount} евро");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Недостаточно долларов на балансе!");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Некорректная сумма!");
+                    }
+                    break;
+
+                case CommandEurToRub:
+                    Console.Write("Введите сумму в еврро для конвертации в рублях: ");
+                    if (double.TryParse(Console.ReadLine(), out double eurToRubAmount) && eurToRubAmount > 0)
+                    {
+                        if (eurToRubAmount <= eurBalance)
+                        {
+                            double convertedAmount = eurToRubAmount * EurToRubRate;
+                            eurBalance -= eurToRubAmount;
+                            rubBalance += convertedAmount;
+                            Console.WriteLine($"Конвертация успешна! Получено: {convertedAmount} рублей");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Недостаточно евро на балансе!");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Некорректная сумма!");
+                    }
+                    break;
+
+                case CommandEurToUsd:
+                    Console.Write("Введите сумму в евро для конвертации в доллары: ");
+                    if (double.TryParse(Console.ReadLine(), out double eurToUsdAmount) && eurToUsdAmount > 0)
+                    {
+                        if (eurToUsdAmount <= eurBalance)
+                        {
+                            double convertedAmount = eurToUsdAmount * EurToUsdRate;
+                            eurBalance -= eurToUsdAmount;
+                            usdBalance += convertedAmount;
+                            Console.WriteLine($"Конвертация успешна! Получено: {convertedAmount} долларов");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Недостаточно евро на балансе!");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Некорректная сумма!");
+                    }
+                    break;
+
+                case CommandShowBalance:
+                    Console.WriteLine($"\nТекущий баланс:");
+                    Console.WriteLine($"RUB: {rubBalance}");
+                    Console.WriteLine($"USD: {usdBalance}");
+                    Console.WriteLine($"EUR: {eurBalance}");
+                    break;
+
+                case CommandExit:
+                    Console.WriteLine("Выход из программы.");
+                    isRunning = false;
+                    break;
+
+                default:
+                    Console.WriteLine("Неизвестная команда!");
+                    break;
+            }
+        }
+    }
+}
